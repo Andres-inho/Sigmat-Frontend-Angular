@@ -1,0 +1,77 @@
+<header class="topbar">
+
+  <!-- Left: menu toggle + breadcrumb -->
+  <div class="topbar-left">
+    <button class="menu-btn" (click)="menuToggle.emit()" title="Menú">
+      <i class="pi pi-bars"></i>
+    </button>
+    <div class="breadcrumb">
+      @if (section) {
+        <span class="breadcrumb-section">{{ section }}</span>
+        <span class="breadcrumb-sep">/</span>
+      }
+      <span class="breadcrumb-page">{{ title }}</span>
+    </div>
+  </div>
+
+  <!-- Right: user dropdown -->
+  <div class="user-area">
+    <button class="user-btn" [class.open]="dropdownOpen" (click)="toggleDropdown()">
+      <div class="avatar-wrap">
+        <div class="avatar" [style.outline-color]="rolColor">{{ initials }}</div>
+      </div>
+      <div class="user-info">
+        <span class="user-short-name">{{ shortName }}</span>
+        @if (rolNombre) {
+          <span class="user-role" [style.color]="rolColor">{{ rolCfg?.label ?? rolNombre }}</span>
+        }
+      </div>
+      <i class="pi pi-chevron-down chev" [class.flipped]="dropdownOpen"></i>
+    </button>
+
+    <!-- Dropdown panel -->
+    @if (showDropdown) {
+      <div class="dropdown" [class.closing]="dropdownClosing">
+
+        <!-- User card -->
+        <div class="dropdown-user">
+          <div class="avatar-lg" [style.outline-color]="rolColor">{{ initials }}</div>
+          <div class="dropdown-user-info">
+            <div class="dropdown-fullname">{{ fullName }}</div>
+            <div class="dropdown-correo">{{ correo }}</div>
+            <div class="dropdown-badges">
+              @if (rolCfg) {
+                <div class="badge-rol"
+                     [style.background]="rolCfg.bg"
+                     [style.border-color]="rolCfg.border">
+                  <span class="badge-dot" [style.background]="rolCfg.color"></span>
+                  <span class="badge-text" [style.color]="rolCfg.color">{{ rolCfg.label }}</span>
+                </div>
+              } @else if (rolNombre) {
+                <div class="badge-rol badge-generic">
+                  <span class="badge-dot-gray"></span>
+                  <span class="badge-text-gray">{{ rolNombre }}</span>
+                </div>
+              }
+              <div class="badge-activo">
+                <span class="badge-dot-green"></span>
+                <span class="badge-text-green">Activo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <div class="dropdown-actions">
+          <button class="logout-btn" (click)="handleLogout()">
+            <i class="pi pi-power-off"></i>
+            Cerrar sesión
+          </button>
+        </div>
+
+      </div>
+    }
+  </div>
+
+</header>
