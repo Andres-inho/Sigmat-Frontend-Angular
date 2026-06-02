@@ -1,0 +1,108 @@
+<div class="login-shell">
+
+  <!-- ── Panel izquierdo: formulario ───────────────────────────────────── -->
+  <div class="form-panel">
+    <div class="accent-bar"></div>
+
+    <div class="login-fade-up">
+
+      <!-- Logo -->
+      <div class="logo-wrap">
+        <img src="/sigmat-logo.png" alt="SIGMAT" class="logo" />
+      </div>
+
+      <!-- Encabezado -->
+      <div class="header">
+        <h1 class="title">¡Bienvenido!</h1>
+        <p class="subtitle">Ingresa tus credenciales para acceder al sistema de gestión.</p>
+      </div>
+
+      <!-- Formulario -->
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="form">
+
+        <!-- Correo electrónico -->
+        <div class="field">
+          <label for="correo" class="field-label">
+            Correo electrónico <span class="req">*</span>
+          </label>
+          <div class="input-wrap">
+            <i class="pi pi-envelope input-icon-left"></i>
+            <input
+              id="correo"
+              type="email"
+              class="sena-input ps-icon"
+              formControlName="correo"
+              placeholder="usuario@sena.edu.co"
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="field">
+          <label for="contrasena" class="field-label">
+            Contraseña <span class="req">*</span>
+          </label>
+          <div class="input-wrap">
+            <i class="pi pi-lock input-icon-left"></i>
+            <input
+              id="contrasena"
+              [type]="showPassword ? 'text' : 'password'"
+              class="sena-input ps-icon pe-icon"
+              formControlName="contrasena"
+              placeholder="••••••••"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="input-icon-right"
+              (click)="showPassword = !showPassword"
+              tabindex="-1"
+              [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            >
+              <i [class]="'pi ' + (showPassword ? 'pi-eye-slash' : 'pi-eye')"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ¿Olvidaste tu contraseña? -->
+        <div class="forgot-wrap">
+          <button type="button" class="forgot-btn" routerLink="/forgot-password">
+            ¿Olvidaste tu contraseña?
+          </button>
+        </div>
+
+        <!-- Banner de error -->
+        @if (error) {
+          <div class="alert-banner">
+            <i class="pi pi-exclamation-circle alert-icon"></i>
+            <span>{{ error }}</span>
+          </div>
+        }
+
+        <!-- Botón submit -->
+        <button type="submit" class="btn-sena" [disabled]="loading">
+          @if (loading) {
+            <span class="btn-spinner"></span>
+            Cargando...
+          } @else {
+            Iniciar sesión
+          }
+        </button>
+
+      </form>
+
+      <p class="footer-note">
+        ¿Necesitas ayuda?
+        <span class="help-link">Contacta al administrador</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ── Panel derecho: hero ────────────────────────────────────────────── -->
+  <div class="hero-panel">
+    <img src="/sena-campus.jpg" alt="SENA Campus" class="hero-img" />
+    <div class="hero-overlay"></div>
+  </div>
+
+</div>

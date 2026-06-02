@@ -30,6 +30,8 @@
               }
             ],
             "styles": [
+              "node_modules/primeicons/primeicons.css",
+              "src/tailwind.css",
               "src/styles.scss"
             ]
           },
@@ -88,11 +90,16 @@
               }
             ],
             "styles": [
+              "node_modules/primeicons/primeicons.css",
+              "src/tailwind.css",
               "src/styles.scss"
             ]
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "83831d99-4728-40c3-ae85-3df26837f554"
   }
 }
