@@ -1,0 +1,125 @@
+<div class="dashboard">
+
+  <!-- ── Welcome banner ───────────────────────────────────────────────────── -->
+  <div class="welcome-banner">
+    <div class="banner-circle-1"></div>
+    <div class="banner-circle-2"></div>
+    <div class="banner-content">
+      <p class="banner-greeting">{{ greeting }},</p>
+      <h1 class="banner-name">{{ user?.correo ?? 'Usuario' }}</h1>
+      <div class="banner-sub">
+        <p class="banner-description">
+          SIGMAT — Sistema de Gestión de Materiales y Activos Tecnológicos
+        </p>
+        @if (perms.moduleList().length > 0) {
+          <div class="banner-modules">
+            @for (mod of perms.moduleList(); track mod) {
+              <div class="module-chip">{{ mod }}</div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Error banner ──────────────────────────────────────────────────────── -->
+  @if (statsError) {
+    <div class="error-banner">
+      <i class="pi pi-exclamation-circle"></i>
+      {{ statsError }}
+    </div>
+  }
+
+  <!-- ── KPI Cards ──────────────────────────────────────────────────────────── -->
+  <div class="kpi-grid">
+    @for (card of kpiCards; track card.key) {
+      @let value = kpiValue(card.key);
+      @let alerta = isAlert(card);
+      <div class="kpi-card"
+           [style.border-color]="alerta ? card.color + '55' : '#e5e7eb'">
+        <div class="kpi-card-top">
+          <div class="kpi-icon" [style.background]="card.bg" [style.color]="card.color">
+            <i [class]="'pi ' + card.icon"></i>
+          </div>
+          @if (alerta) {
+            <span class="kpi-badge"
+                  [style.color]="card.color"
+                  [style.background]="card.bg">ALERTA</span>
+          }
+        </div>
+        @if (loadingStats) {
+          <div class="kpi-skeleton"></div>
+        } @else {
+          <div class="kpi-value" [style.color]="alerta ? card.color : '#111827'">
+            {{ value.toLocaleString() }}
+          </div>
+        }
+        <div class="kpi-label">{{ card.label }}</div>
+      </div>
+    }
+  </div>
+
+  <!-- ── Stock crítico + Morosos ────────────────────────────────────────────── -->
+  <div class="tables-row">
+
+    <!-- Stock crítico -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <i class="pi pi-chart-bar dash-card-icon" style="color:#ef4444"></i>
+        <h3 class="dash-card-title">Stock crítico</h3>
+      </div>
+      @if (loadingStats) {
+        <div class="table-skeleton">
+          @for (n of skeletonRows; track n) { <div class="row-skeleton"></div> }
+        </div>
+      } @else if (!stats?.stockCritico?.length) {
+        <p class="empty-text">Sin materiales en stock crítico</p>
+      } @else {
+        <table class="dash-table">
+          <thead>
+            <tr><th>Material</th><th>Stock</th><th>Mínimo</th></tr>
+          </thead>
+          <tbody>
+            @for (item of stats!.stockCritico; track item.id) {
+              <tr>
+                <td>{{ item.nombre }}</td>
+                <td><span class="badge-red">{{ item.stock_actual }}</span></td>
+                <td>{{ item.stock_minimo }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+
+    <!-- Morosos -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <i class="pi pi-users dash-card-icon" style="color:#f59e0b"></i>
+        <h3 class="dash-card-title">Usuarios morosos</h3>
+      </div>
+      @if (loadingStats) {
+        <div class="table-skeleton">
+          @for (n of skeletonRows; track n) { <div class="row-skeleton"></div> }
+        </div>
+      } @else if (!stats?.usuariosMorosos?.length) {
+        <p class="empty-text">Sin usuarios con préstamos vencidos</p>
+      } @else {
+        <table class="dash-table">
+          <thead>
+            <tr><th>Usuario</th><th>Préstamos</th></tr>
+          </thead>
+          <tbody>
+            @for (usr of stats!.usuariosMorosos; track usr.id) {
+              <tr>
+                <td>{{ usr.nombres }} {{ usr.apellidos }}</td>
+                <td><span class="badge-amber">{{ usr.cantidad }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+
+  </div>
+</div>

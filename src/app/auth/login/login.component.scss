@@ -1,0 +1,305 @@
+@keyframes loginFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ── Shell ─────────────────────────────────────────────────────────────────────
+
+.login-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #fff;
+}
+
+// ── Panel izquierdo ───────────────────────────────────────────────────────────
+
+.form-panel {
+  width: 45%;
+  min-width: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 56px;
+  background: #fff;
+  overflow-y: auto;
+  position: relative;
+}
+
+.accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #39a900, #94c020);
+}
+
+.login-fade-up {
+  animation: loginFadeUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  width: 100%;
+  max-width: 420px;
+  padding: 0 8px;
+}
+
+// ── Logo ──────────────────────────────────────────────────────────────────────
+
+.logo-wrap {
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  height: 72px;
+  width: auto;
+  object-fit: contain;
+}
+
+// ── Encabezado ────────────────────────────────────────────────────────────────
+
+.header {
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.8px;
+  margin: 0 0 8px 0;
+}
+
+.subtitle {
+  font-size: 15.5px;
+  color: #6b7280;
+  line-height: 1.55;
+  margin: 0;
+}
+
+// ── Formulario ────────────────────────────────────────────────────────────────
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.req {
+  color: #ef4444;
+}
+
+// ── Input wrapper con iconos ───────────────────────────────────────────────────
+
+.input-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.input-icon-right {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  padding: 4px;
+  font-size: 14px;
+  z-index: 4;
+  transition: color 0.18s;
+
+  &:hover {
+    color: #39a900;
+  }
+}
+
+// ── Input SENA (replica exacta del React) ─────────────────────────────────────
+
+.sena-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  background: #f9faf7;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 3px;
+  font-size: 14px;
+  color: #111827;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &::placeholder {
+    color: #9ca3af;
+  }
+
+  &:focus {
+    background: #fff;
+    border-color: #39a900;
+    box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.12);
+  }
+}
+
+.ps-icon { padding-left: 34px; }
+.pe-icon { padding-right: 34px; }
+
+// ── ¿Olvidaste tu contraseña? ─────────────────────────────────────────────────
+
+.forgot-wrap {
+  text-align: right;
+  margin-top: -6px;
+}
+
+.forgot-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #39a900;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0;
+  font-family: inherit;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ── Banner de error (replica del React AlertBanner) ───────────────────────────
+
+.alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 15px;
+}
+
+// ── Botón submit (replica del React btn-sena) ─────────────────────────────────
+
+.btn-sena {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 50px;
+  margin-top: 4px;
+  background: linear-gradient(135deg, #39a900 0%, #2e8a00 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  box-shadow: 0 2px 12px rgba(57, 169, 0, 0.35);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2e8a00 0%, #267500 100%);
+    box-shadow: 0 4px 16px rgba(57, 169, 0, 0.4);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+
+.footer-note {
+  margin-top: 28px;
+  font-size: 12.5px;
+  color: #9ca3af;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.help-link {
+  color: #39a900;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+// ── Panel derecho: hero ───────────────────────────────────────────────────────
+
+.hero-panel {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(57, 169, 0, 0.15) 0%, rgba(0, 60, 20, 0.45) 100%);
+}

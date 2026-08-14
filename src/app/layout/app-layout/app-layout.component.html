@@ -1,0 +1,9 @@
+<div class="app-shell">
+  <app-sidebar [isOpen]="sidebarOpen" />
+  <div class="app-body">
+    <app-topbar (menuToggle)="toggleSidebar()" />
+    <main class="app-main">
+      <router-outlet />
+    </main>
+  </div>
+</div>
